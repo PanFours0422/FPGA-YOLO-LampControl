@@ -22,11 +22,25 @@
 
 ## 项目结构
 
-/fpga # FPGA Verilog代码及仿真文件  
-/soC # ARM Linux端代码（摄像头采集、推理、GPIO控制）  
-/yolo_model # 训练好的YOLO模型及训练脚本  
-/docs # 项目文档、设计方案、实验记录  
-/tests # 硬件测试脚本及实验录像
+FPGA-YOLO-LampControl/
+├── fpga/               # Verilog/VHDL代码，仿真testbench
+│   ├── rtl/            # 原始Verilog代码（register-transfer level）
+│   ├── tb/             # Testbench文件
+│   └── ip/             # IP核（如PLL、RAM）
+│
+├── soc/                # ARM侧C代码，运行在HPS端（如摄像头、YOLO、GPIO控制）
+│   └── drivers/        # Linux驱动代码或用户空间控制脚本
+│
+├── yolo_model/         # YOLO模型训练脚本和权重文件
+│   ├── weights/        # .onnx/.tflite/.bin模型
+│   └── train/          # Python训练脚本
+│
+├── tests/              # 实验录像、测试脚本、逻辑分析波形
+├── docs/               # 设计方案、实验记录、Markdown文档
+├── tools/              # 项目相关的转换工具、数据处理等脚本
+├── Makefile            # 自动构建脚本（可选）
+├── README.md           # 项目简介说明
+└── .gitignore          # Git 忽略配置
 
 ## 开发流程
 1. FPGA基础学习及按键控制继电器实验  
