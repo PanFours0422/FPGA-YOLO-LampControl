@@ -22,6 +22,7 @@
 
 ## 项目结构
 
+```
 FPGA-YOLO-LampControl/
 ├── fpga/               # Verilog/VHDL代码，仿真testbench
 │   ├── rtl/            # 原始Verilog代码（register-transfer level）
@@ -41,6 +42,7 @@ FPGA-YOLO-LampControl/
 ├── Makefile            # 自动构建脚本（可选）
 ├── README.md           # 项目简介说明
 └── .gitignore          # Git 忽略配置
+```
 
 ## 开发流程
 1. FPGA基础学习及按键控制继电器实验  
